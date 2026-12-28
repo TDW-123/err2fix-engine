@@ -26,6 +26,16 @@ npx err2fix build.log --json
 npx err2fix --list
 ```
 
+Use `--rules ./my-rules.json` with stdin, an input file, or `--list` to add local rules to the built-in rules. Matches are ordered by descending confidence. The JSON file is an array of objects with nonempty string fields `id`, `tool`, `title`, `pattern`, and `cause`; `pattern` is a JavaScript regular expression source string (no flags). `fix` is an array of strings, and `confidence` is a number from 0 to 1.
+
+When `--rules` is supplied with `--json`, every match's `matchedText` is `[redacted]` to avoid copying input text into the output. Without `--rules`, JSON output retains its existing `matchedText` behavior.
+
+For example:
+
+```json
+[{"id":"widget-unavailable","tool":"widget","title":"Widget unavailable","pattern":"WIDGET_UNAVAILABLE","cause":"A setting is missing","fix":["Check the setting"],"confidence":0.9}]
+```
+
 ## Contributing
 
 Add a fix rule in 2 minutes — see [CONTRIBUTING.md](CONTRIBUTING.md).
