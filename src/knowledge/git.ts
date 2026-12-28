@@ -1,0 +1,7 @@
+import type { ErrorRule } from './types.js';
+export const gitRules: readonly ErrorRule[] = [
+  { id: 'git-non-fast-forward', tool: 'git', title: 'Push rejected (non-fast-forward)', pattern: /\[rejected\].*non-fast-forward|fetch first/i, cause: 'Remote branch contains commits not present in your local branch.', fix: ['Run `git pull --rebase origin <branch>` and resolve any conflicts, then push again.'], confidence: 0.95 },
+  { id: 'git-detached-head', tool: 'git', title: 'You are in detached HEAD state', pattern: /detached HEAD/i, cause: 'You checked out a tag or commit SHA instead of a branch.', fix: ['Create a branch at the current commit with `git switch -c my-branch`.'], confidence: 0.92 },
+  { id: 'git-dubious-ownership', tool: 'git', title: 'detected dubious ownership in repository', pattern: /detected dubious ownership in repository/i, cause: 'Repository directory is owned by a different OS user than the active Git process.', fix: ['Run `git config --global --add safe.directory <path>`.'], confidence: 0.97 },
+  { id: 'git-secret-push-protection', tool: 'git', title: 'GH013 Repository rule violations (Push Protection)', pattern: /GH013|Push cannot contain secrets/i, cause: 'A commit in your history contains a string matching a known secret token format.', fix: ['Rotate the exposed credential immediately.', 'Rewrite the commit without the secret (`git commit --amend` or `git rebase -i`).'], confidence: 0.98 },
+];

@@ -1,0 +1,7 @@
+import type { ErrorRule } from './types.js';
+export const nodejsRules: readonly ErrorRule[] = [
+  { id: 'node-eaddrinuse', tool: 'nodejs', title: 'EADDRINUSE port already in use', pattern: /EADDRINUSE.*?:(\d+)/i, cause: 'Another running process is already bound to that TCP port.', fix: ['Stop the existing process or pass a different `PORT`.', 'On macOS/Linux: `lsof -i :<port>`. On Windows: `netstat -ano | findstr :<port>`.'], confidence: 0.97 },
+  { id: 'node-err-module-not-found', tool: 'nodejs', title: 'ERR_MODULE_NOT_FOUND in Node ESM', pattern: /ERR_MODULE_NOT_FOUND/i, cause: 'Relative import omits file extension or dependency is missing in `node_modules`.', fix: ['Include explicit `.js`/`.mjs` extension on relative ESM imports.', 'Run `npm install` if the package is missing.'], confidence: 0.94 },
+  { id: 'node-enotfound', tool: 'nodejs', title: 'ENOTFOUND DNS resolution failure', pattern: /ENOTFOUND\s+[\w.-]+/i, cause: 'Hostname could not be resolved due to typo, offline network, or corporate proxy/VPN.', fix: ['Verify hostname spelling and DNS/internet connectivity.', 'Check `HTTPS_PROXY` and `/etc/hosts` if behind a proxy.'], confidence: 0.9 },
+  { id: 'node-heap-oom', tool: 'nodejs', title: 'JavaScript heap out of memory', pattern: /FATAL ERROR:.*heap out of memory/i, cause: 'Process exceeded V8 default memory limit or leaked unbounded arrays/caches.', fix: ['Stream large files instead of reading all into memory.', 'Temporarily raise limit: `NODE_OPTIONS="--max-old-space-size=4096"`.'], confidence: 0.95 },
+];

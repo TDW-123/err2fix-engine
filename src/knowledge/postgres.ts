@@ -1,0 +1,7 @@
+import type { ErrorRule } from './types.js';
+export const postgresRules: readonly ErrorRule[] = [
+  { id: 'pg-econnrefused', tool: 'postgres', title: 'PostgreSQL connection refused (5432)', pattern: /connection refused.*5432|ECONNREFUSED.*5432/i, cause: 'PostgreSQL server is not running or not listening on the configured host/port.', fix: ['Start Postgres service/container and confirm `DATABASE_URL` host & port match.'], confidence: 0.95 },
+  { id: 'pg-auth-failed', tool: 'postgres', title: 'password authentication failed for user', pattern: /password authentication failed for user/i, cause: 'Wrong database username/password or `pg_hba.conf` auth mismatch.', fix: ['Double-check `DATABASE_URL` credentials and URL-encode special characters in passwords.'], confidence: 0.96 },
+  { id: 'pg-relation-missing', tool: 'postgres', title: 'relation does not exist', pattern: /relation "[^"]+" does not exist/i, cause: 'Table has not been created yet (pending migrations) or wrong schema/search_path.', fix: ['Run pending database migrations and confirm `search_path` / target database name.'], confidence: 0.94 },
+  { id: 'pg-unique-violation', tool: 'postgres', title: 'duplicate key value violates unique constraint', pattern: /duplicate key value violates unique constraint/i, cause: 'Insert attempted to store a value that already exists in a UNIQUE/PRIMARY KEY column.', fix: ['Use `INSERT ... ON CONFLICT DO NOTHING/UPDATE` or resync the serial sequence.'], confidence: 0.95 },
+];

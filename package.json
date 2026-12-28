@@ -1,0 +1,17 @@
+{
+  "name": "err2fix-engine",
+  "version": "1.0.0",
+  "description": "Local zero-dependency CLI and engine mapping cryptic TypeScript, Node, Docker, Git, npm, and Postgres errors to concrete fixes.",
+  "type": "module", "license": "MIT", "author": "TDW-123",
+  "bin": { "err2fix": "./dist/cli.mjs" },
+  "main": "./dist/index.cjs", "module": "./dist/index.mjs", "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.mjs", "require": "./dist/index.cjs" } },
+  "files": ["dist", "README.md", "LICENSE"], "engines": { "node": ">=20.0.0" },
+  "keywords": ["cli", "debugging", "typescript", "docker", "git", "nodejs", "developer-tools", "zero-dependency"],
+  "repository": { "type": "git", "url": "git+https://github.com/TDW-123/err2fix-engine.git" },
+  "homepage": "https://github.com/TDW-123/err2fix-engine#readme",
+  "bugs": { "url": "https://github.com/TDW-123/err2fix-engine/issues" },
+  "scripts": { "build": "node scripts/build.mjs", "typecheck": "tsc --noEmit", "test": "node --test tests/*.test.mjs", "bench": "node scripts/bench.mjs" },
+  "dependencies": {},
+  "devDependencies": { "@types/node": "^22.10.0", "esbuild": "^0.25.0", "typescript": "^5.7.0" }
+}

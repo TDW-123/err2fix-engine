@@ -1,0 +1,7 @@
+import type { ErrorRule } from './types.js';
+export const npmRules: readonly ErrorRule[] = [
+  { id: 'npm-eresolve', tool: 'npm', title: 'ERESOLVE unable to resolve dependency tree', pattern: /ERESOLVE unable to resolve dependency tree/i, cause: 'Conflicting peerDependency version ranges between installed packages.', fix: ['Align the conflicting package versions in `package.json`.', 'Verify compatibility before considering `--legacy-peer-deps`.'], confidence: 0.95 },
+  { id: 'npm-e401', tool: 'npm', title: 'npm E401 Unauthorized / expired token', pattern: /E401|Unable to authenticate/i, cause: 'Missing or expired registry auth token in `.npmrc`.', fix: ['Run `npm login` or refresh your registry token in CI secrets.'], confidence: 0.93 },
+  { id: 'npm-eperm-unlink', tool: 'npm', title: 'EPERM operation not permitted on Windows', pattern: /EPERM.*(?:unlink|rename|mkdir)/i, cause: 'A dev server, editor, or antivirus temporarily holds a lock on a file inside `node_modules`.', fix: ['Stop running dev servers/watchers and retry.', 'Ensure `node_modules` is excluded from real-time AV scanning.'], confidence: 0.9 },
+  { id: 'npm-enoent-pkg', tool: 'npm', title: 'ENOENT Could not read package.json', pattern: /ENOENT.*package\.json/i, cause: 'Command was executed outside the project directory containing `package.json`.', fix: ['`cd` into the repository root where `package.json` resides and re-run.'], confidence: 0.96 },
+];

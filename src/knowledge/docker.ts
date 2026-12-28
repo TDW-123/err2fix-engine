@@ -1,0 +1,7 @@
+import type { ErrorRule } from './types.js';
+export const dockerRules: readonly ErrorRule[] = [
+  { id: 'docker-daemon-unreachable', tool: 'docker', title: 'Cannot connect to Docker daemon', pattern: /Cannot connect to the Docker daemon|docker\.sock.*no such file/i, cause: 'Docker Desktop or the `dockerd` service is not running, or user lacks socket permission.', fix: ['Start Docker Desktop or run `sudo systemctl start docker`.', 'On Linux, add your user to the `docker` group or use rootless Docker.'], confidence: 0.96 },
+  { id: 'docker-exec-format', tool: 'docker', title: 'exec format error (CPU architecture mismatch)', pattern: /exec .*?: exec format error/i, cause: 'Container image was built for a different CPU architecture (e.g. arm64 vs amd64).', fix: ['Rebuild with `docker buildx build --platform linux/amd64,linux/arm64`.'], confidence: 0.93 },
+  { id: 'docker-no-space', tool: 'docker', title: 'no space left on device during build', pattern: /no space left on device/i, cause: 'Accumulated dangling images, build cache, or stopped containers filled disk.', fix: ['Run `docker system df` to inspect usage.', 'Clean safely with `docker builder prune` and `docker image prune`.'], confidence: 0.94 },
+  { id: 'docker-port-allocated', tool: 'docker', title: 'Bind for port failed: port is already allocated', pattern: /port is already allocated/i, cause: 'A host service or another container is already publishing the same host port.', fix: ['Map a free host port via `-p 8081:8080` or stop the conflicting container.'], confidence: 0.95 },
+];
