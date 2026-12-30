@@ -19,5 +19,5 @@ export function matchError(input: string, rules: readonly ErrorRule[] = createDe
   return matches.sort((a, b) => b.confidence - a.confidence);
 }
 
-export { createDefaultRules, dockerRules, gitRules, nodejsRules, npmRules, postgresRules, typescriptRules } from './knowledge/registry.js';
+export { createDefaultRules, dockerRules, gitRules, kubernetesRules, nodejsRules, npmRules, postgresRules, typescriptRules } from './knowledge/registry.js';
 export type { ErrorMatch, ErrorRule } from './knowledge/types.js';

@@ -15,3 +15,26 @@ test('ships 24+ rules covering TS, Node, Docker, Git, npm, and Postgres', () => 
   const cjs = require('../dist/index.cjs');
   assert.equal(cjs.matchError('relation "users" does not exist')[0].id, 'pg-relation-missing');
 });
+
+test('recognizes Kubernetes container status reasons in logs and kubectl output', () => {
+  const examples = [
+    ['app-7cf8d8c8d4-lk2nn 0/1 CrashLoopBackOff 4 2m', 'k8s-crash-loop-back-off'],
+    ['Waiting\n  Reason: ImagePullBackOff', 'k8s-image-pull-back-off'],
+    ['Last State: Terminated\n  Reason: OOMKilled\n  Exit Code: 137', 'k8s-oom-killed'],
+  ];
+  for (const [input, id] of examples) {
+    const [match] = matchError(input);
+    assert.equal(match.id, id);
+    assert.equal(match.tool, 'kubernetes');
+    assert.ok(match.fix.some((step) => step.includes('kubectl describe pod')));
+    assert.equal(require('../dist/index.cjs').matchError(input)[0].id, id);
+  }
+});
+
+test('finds multiple Kubernetes reasons without matching longer identifiers or exit code alone', () => {
+  assert.deepEqual(
+    matchError('Reason: CrashLoopBackOff\nReason: OOMKilled').map((match) => match.id),
+    ['k8s-crash-loop-back-off', 'k8s-oom-killed'],
+  );
+  assert.deepEqual(matchError('notCrashLoopBackOff ImagePullBackOffTotal OOMKilledCount Exit Code: 137'), []);
+});
